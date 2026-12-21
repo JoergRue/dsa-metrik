@@ -1,0 +1,38 @@
+# Build-Ausgaben (Eclipse/ADT, Gradle)
+bin/
+gen/
+build/
+out/
+.gradle/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Lokale Konfiguration
+local.properties
+ant.properties
+
+# Signing-Schlüssel und Zugangsdaten niemals einchecken
+*.keystore
+*.jks
+*_keystore
+keystore.properties
+
+# IDE-Dateien
+.idea/
+*.iml
+.settings/
+# .classpath und .project (Eclipse-Projektdefinition) bleiben eingecheckt
+.externalNativeBuild/
+.cxx/
+
+# Subversion (Altlast)
+.svn/
+
+# Logs, Betriebssystem
+*.log
+.DS_Store
+Thumbs.db
+*~
