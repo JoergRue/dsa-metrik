@@ -17,6 +17,8 @@ ant.properties
 # Signing-Schlüssel und Zugangsdaten niemals einchecken
 *.keystore
 *.jks
+*.p12
+*.pfx
 *_keystore
 keystore.properties
 

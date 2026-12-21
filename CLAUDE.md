@@ -36,6 +36,7 @@ export JAVA_HOME=/snap/android-studio/current/jbr
 - Reihenfolge der Kategorien in den Metrik-Klassen muss zu den `*Cats`-Arrays in `strings.xml` passen (abgesichert durch `MetricsTest`).
 - Die *_VIEW-Indizes in `MainActivity` gehören zusammen mit `TITLE_IDS`, `CAT_IDS` und `metrics`; zuletzt gewählte Ansicht wird in den Preferences (`LastView`) gespeichert.
 - Ab Android 15 läuft die App immer edge-to-edge; die Framework-ActionBar überlagert den Inhalt. `applySystemBarInsets()` gibt der Wurzel-View die Insets als Padding; nicht entfernen.
-- Kein Signing-Key im Repo; Keystores sind per `.gitignore` ausgeschlossen. Keine Schlüssel oder Passwörter einchecken. Ein Release-Build ist daher unsigniert.
+- Kein Signing-Key im Repo; Keystores und `keystore.properties` sind per `.gitignore` ausgeschlossen. Keine Schlüssel oder Passwörter einchecken. Release-Signing: lokal `dsa_keystore.p12` (PKCS12, Alias `ares`, derselbe Schlüssel wie die Play-Store-Version; aus dem alten JKS `dsa_keystore` des Ares-Projekts übernommen, 1024-Bit-RSA) im Projektroot plus `keystore.properties` mit den Passwörtern (Format siehe Kommentar in `app/build.gradle.kts`); ohne diese Datei bleibt der Release-Build unsigniert. Passwörter trägt nur der User ein.
+- Release für Google Play: `versionCode` erhöhen, `./gradlew bundleRelease assembleRelease` (AAB unter `app/build/outputs/bundle/release/`, APK unter `app/build/outputs/apk/release/`), Tag `v<versionName>`.
 - Die Lint-Warnungen (vor allem `RtlHardcoded` in den Layouts) stammen aus den alten Layouts und sind bekannt.
 - UI-Texte und Domänenbegriffe sind Deutsch; beibehalten.
