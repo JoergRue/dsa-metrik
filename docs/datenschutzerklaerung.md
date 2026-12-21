@@ -6,9 +6,9 @@ Stand: 21. Dezember 2026
 
 Verantwortlich für die App „DSA Metrik“ im Sinne der Datenschutz-Grundverordnung (DSGVO):
 
-Jörg Rüdenauer
-Schurwaldstraße 23 
-71642 Ludwigsburg
+Jörg Rüdenauer\
+Schurwaldstraße 23\
+71642 Ludwigsburg\
 E-Mail: j.ruedenauer@googlemail.com
 
 ## 2. Kurzfassung
