@@ -1,29 +1,37 @@
 # DSA Metrik
 
-Kleine Android-App (2012) für das Pen-&-Paper-Rollenspiel „Das Schwarze Auge" (DSA): rechnet aventurische Maßeinheiten in metrische um und zurück – Längen, Flächen, Volumen, Gewichte, Zeiten und Geldwerte (Münzen).
+Kleine Android-App (ursprünglich 2012) für das Pen-&-Paper-Rollenspiel „Das Schwarze Auge" (DSA): rechnet aventurische Maßeinheiten in metrische um und zurück – Längen, Flächen, Volumen, Gewichte, Zeiten und Geldwerte (Münzen).
 
-## Stand der Technik (alt!)
-- Sprache: **Java** (kein Kotlin), Package-Basis `de.joerg_ruedenauer.dsa.metrik`, Manifest-Package `de.joerg_ruedenauer.dsasuite.metrik` (daher `import de.joerg_ruedenauer.dsasuite.metrik.R`)
-- Projekttyp: **Eclipse/ADT-Projekt** (`.project`, `.classpath`, `project.properties`, `target=android-15`), **kein Gradle-Build**
-- minSdk 7, targetSdk 14, Version 0.3 (versionCode 3)
-- Keine externen Bibliotheken
-- Zum Weiterentwickeln in Android Studio muss das Projekt migriert werden (File → New → Import Project bzw. manuell `build.gradle` anlegen, `src/main/java` und `src/main/res` herstellen, AGP/compileSdk aktualisieren, Manifest-`package` → `namespace`).
+## Technik
+- Sprache: **Kotlin**; Gradle (Kotlin DSL) mit Version Catalog `gradle/libs.versions.toml`
+- Gradle-Wrapper 9.9.4, Android-Gradle-Plugin 9.5.x mit eingebauter Kotlin-Unterstützung (kein separates Kotlin-Plugin)
+- `compileSdk`/`targetSdk` 37, `minSdk` 23, Java/JVM-Ziel 17
+- Keine Laufzeit-Bibliotheken (reines Android-Framework, `android.app.Activity`, kein AndroidX); Tests mit JUnit 4
+- `namespace` und `applicationId`: `de.joerg_ruedenauer.dsasuite.metrik` (daher `import de.joerg_ruedenauer.dsasuite.metrik.R`); Kotlin-Package: `de.joerg_ruedenauer.dsa.metrik`
 
 ## Struktur
-- `src/de/joerg_ruedenauer/dsa/metrik/`
-  - `MainActivity` – komplette UI-Logik (Spinner, Eingabefelder, Umschalten zwischen den Metriken, Info-Dialog)
-  - `IMetric` – gemeinsames Interface der Umrechnungen
-  - `Lengths`, `Areas`, `Volumes`, `Weights`, `Times`, `Moneys` – je eine Umrechnungsklasse
-- `res/` – Layouts (`layout`, `-land`, `-xlarge`, `-v14`-Varianten), Icons (`drawable-*`), Strings/Arrays in `res/values`
-- `output/` – Screenshots (APKs sind ignoriert); `DSAMetrik_Icon.png` – Haupt-Icon
-- `lint.xml`, `proguard.cfg` – Lint- bzw. ProGuard-Konfiguration
-
-## Wichtige Hinweise
-- Generierte Verzeichnisse `bin/` und `gen/` (u. a. `R.java`) sowie APKs sind nicht im Repo.
-- Ein Signing-Key liegt nicht im Projekt; Keystores sind per `.gitignore` ausgeschlossen. Keine Schlüssel oder Passwörter einchecken.
-- Das Repo wurde aus einem Altbestand ohne Versionsverwaltung erstellt; die Historie beginnt mit dem initialen Commit.
-- UI-Texte und Domänenbegriffe sind Deutsch; beibehalten.
+- `app/src/main/kotlin/de/joerg_ruedenauer/dsa/metrik/`
+  - `MainActivity` – komplette UI-Logik (Spinner, Eingabefeld, Umschalten zwischen den Metriken, Info-Dialog, Edge-to-Edge-Insets)
+  - `IMetric.kt` – Interface `IMetric`, Basisklasse `FactorMetric`, `MeasureUnit` und Helfer `u(name, faktor)`
+  - `Lengths`, `Areas`, `Volumes`, `Weights`, `Times`, `Moneys` – Einheitentabellen je Metrik (Kategorie → Liste von Einheiten mit Faktor zur Basiseinheit)
+- `app/src/main/res/` – Layouts (`layout`, `-land`, `-xlarge`, `-xlarge-land`), Icons (`drawable-*`), Strings und Kategorie-Arrays in `values/strings.xml`
+- `app/src/test/kotlin/…/MetricsTest.kt` – Unit-Tests der Umrechnungen
+- `app/lint.xml` – Lint-Konfiguration; `output/` – Screenshots; `DSAMetrik_Icon.png` – Store-Icon
 
 ## Build & Test
-- Aktuell kein automatisierter Build im Repo. Nach Migration nach Gradle: `./gradlew assembleDebug`, `./gradlew lint`.
-- Keine Tests vorhanden. Die Umrechnungsklassen sind reine Logik und gut mit JUnit testbar.
+JDK: Das System-Java ist nur eine JRE (kein `javac`). Auf der Kommandozeile das JDK von Android Studio verwenden:
+```bash
+export JAVA_HOME=/snap/android-studio/current/jbr
+```
+- `./gradlew assembleDebug` – Debug-APK
+- `./gradlew testDebugUnitTest` – Unit-Tests
+- `./gradlew lintDebug` – Lint (Bericht: `app/build/reports/lint-results-debug.html`)
+- `local.properties` (`sdk.dir=…`) ist lokal und nicht im Repo.
+
+## Wichtige Hinweise
+- Reihenfolge der Kategorien in den Metrik-Klassen muss zu den `*Cats`-Arrays in `strings.xml` passen (abgesichert durch `MetricsTest`).
+- Die *_VIEW-Indizes in `MainActivity` gehören zusammen mit `TITLE_IDS`, `CAT_IDS` und `metrics`; zuletzt gewählte Ansicht wird in den Preferences (`LastView`) gespeichert.
+- Ab Android 15 läuft die App immer edge-to-edge; die Framework-ActionBar überlagert den Inhalt. `applySystemBarInsets()` gibt der Wurzel-View die Insets als Padding; nicht entfernen.
+- Kein Signing-Key im Repo; Keystores sind per `.gitignore` ausgeschlossen. Keine Schlüssel oder Passwörter einchecken. Ein Release-Build ist daher unsigniert.
+- Die Lint-Warnungen (vor allem `RtlHardcoded` in den Layouts) stammen aus den alten Layouts und sind bekannt.
+- UI-Texte und Domänenbegriffe sind Deutsch; beibehalten.
