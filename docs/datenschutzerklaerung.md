@@ -20,7 +20,7 @@ DSA Metrik ist ein Umrechner für die Maßeinheiten des Rollenspiels „Das Schw
 - enthält **keine Werbung, keine Analyse- oder Tracking-Werkzeuge** und keine Bibliotheken von Drittanbietern,
 - benötigt **kein Benutzerkonto**.
 
-Alle Umrechnungen finden ausschließlich auf Ihrem Gerät statt.
+Alle Umrechnungen finden ausschließlich auf Ihrem Gerät statt. Nur wenn Sie im Menü „Datenschutz“ wählen, öffnet die App diese Datenschutzerklärung in Ihrem Browser; dabei werden die in Abschnitt 6 beschriebenen Verbindungsdaten verarbeitet.
 
 ## 3. Daten, die auf Ihrem Gerät gespeichert werden
 
@@ -42,11 +42,21 @@ Wenn Sie die App über den Google Play Store herunterladen, verarbeitet Google D
 
 Google stellt Entwicklern über die Google Play Console zusammengefasste, nicht personenbezogene Statistiken bereit (z. B. Zahl der Installationen) und – sofern Sie dem auf Ihrem Gerät zugestimmt haben – anonymisierte Absturzberichte. Diese nutzt der Entwickler ausschließlich, um die App zu verbessern.
 
-## 6. Kontaktaufnahme
+## 6. Abruf dieser Datenschutzerklärung im Internet
+
+Der Menüeintrag „Datenschutz“ öffnet diese Datenschutzerklärung unter <https://joergrue.github.io/dsa-metrik/datenschutzerklaerung> in Ihrem Browser. Die App selbst baut dabei keine Verbindung auf und überträgt keine Daten; den Abruf führt Ihr Browser durch. Dasselbe gilt, wenn Sie die Seite auf anderem Weg aufrufen, etwa über den Link im Google Play Store.
+
+Die Seite wird über **GitHub Pages** bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite und Angaben Ihres Browsers. Nach eigenen Angaben protokolliert GitHub die IP-Adressen der Besucher von GitHub-Pages-Seiten und speichert sie aus Sicherheitsgründen, auch wenn Sie kein GitHub-Konto haben. Näheres finden Sie in der Datenschutzerklärung von GitHub: <https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement>.
+
+Für die Darstellung lädt die Seite außerdem ein kleines Skript (anchor.js) von **cdnjs**, einem Dienst der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Dabei erhält Cloudflare ebenfalls Ihre IP-Adresse und die technischen Angaben Ihres Browsers. Näheres finden Sie in der Datenschutzerklärung von Cloudflare: <https://www.cloudflare.com/de-de/privacypolicy/>.
+
+Beide Anbieter haben ihren Sitz in den USA; Ihre Daten können daher in die USA übermittelt werden. Rechtsgrundlage ist das berechtigte Interesse, Ihnen diese Datenschutzerklärung zuverlässig zur Verfügung zu stellen (Art. 6 Abs. 1 lit. f DSGVO). Die Seite setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge. Der Entwickler erhält von GitHub und Cloudflare keine Zugriffsprotokolle und kann Besucher der Seite nicht identifizieren.
+
+## 7. Kontaktaufnahme
 
 Wenn Sie den Entwickler per E-Mail kontaktieren, werden Ihre E-Mail-Adresse und der Inhalt Ihrer Nachricht nur zur Bearbeitung Ihres Anliegens verwendet (Art. 6 Abs. 1 lit. b bzw. f DSGVO) und gelöscht, sobald sie dafür nicht mehr benötigt werden, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.
 
-## 7. Ihre Rechte
+## 8. Ihre Rechte
 
 Soweit personenbezogene Daten verarbeitet werden, haben Sie nach der DSGVO das Recht auf
 
@@ -61,10 +71,10 @@ Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (A
 
 Da die App selbst keine personenbezogenen Daten an den Entwickler übermittelt, liegen dem Entwickler über die Nutzung der App keine Daten zu Ihrer Person vor.
 
-## 8. Kinder
+## 9. Kinder
 
 Die App richtet sich nicht gezielt an Kinder und erhebt von niemandem personenbezogene Daten, auch nicht von Kindern.
 
-## 9. Änderungen dieser Datenschutzerklärung
+## 10. Änderungen dieser Datenschutzerklärung
 
 Sollte sich die App so ändern, dass sie Daten anders verarbeitet (z. B. durch neue Funktionen), wird diese Datenschutzerklärung angepasst. Es gilt die jeweils mit der App bzw. im Store veröffentlichte Fassung.
