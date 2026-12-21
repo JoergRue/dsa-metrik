@@ -14,7 +14,10 @@ Kleine Android-App (ursprünglich 2012) für das Pen-&-Paper-Rollenspiel „Das 
   - `MainActivity` – komplette UI-Logik (Spinner, Eingabefeld, Umschalten zwischen den Metriken, Info-Dialog, Edge-to-Edge-Insets)
   - `IMetric.kt` – Interface `IMetric`, Basisklasse `FactorMetric`, `MeasureUnit` und Helfer `u(name, faktor)`
   - `Lengths`, `Areas`, `Volumes`, `Weights`, `Times`, `Moneys` – Einheitentabellen je Metrik (Kategorie → Liste von Einheiten mit Faktor zur Basiseinheit)
-- `app/src/main/res/` – Layouts (`layout`, `-land`, `-xlarge`, `-xlarge-land`), Icons (`drawable-*`), Strings und Kategorie-Arrays in `values/strings.xml`
+- `app/src/main/res/` – Layouts (`layout`, `-land`, `-xlarge`, `-xlarge-land`), Grafiken (`drawable-*`), Strings und Kategorie-Arrays in `values/strings.xml`
+- Launcher-Icon (Abakus auf Messraster): Adaptive Icon `mipmap-anydpi-v26/ic_launcher.xml` mit Vektor-Ebenen `drawable-v26/ic_launcher_{background,foreground,monochrome}.xml` (Monochrom = Themed Icon ab Android 13), PNG-Fallback `mipmap-*/ic_launcher.png` für Android 6–7
+  - Alles wird von `tools/icon/gen_icons.py` erzeugt: `python3 tools/icon/gen_icons.py app/src/main/res tools/icon` schreibt die drei Ebenen und die Vorlagen `tools/icon/ic_launcher_legacy.xml` (48 dp) und `ic_launcher_playstore.xml` (512 dp). Die PNGs (`mipmap-*`, `DSAMetrik_Icon.png`) entstehen aus diesen Vorlagen (z. B. Vektor-Rasterung des Android-Gradle-Plugins in einem Hilfsprojekt mit `minSdk < 21`, oder Image Asset Studio); nach Änderungen am Skript neu erzeugen. Die Icon-Dateien nicht von Hand bearbeiten.
+  - Ebenen liegen in `drawable-v26`, weil sie nur das Adaptive Icon nutzt (Gradienten brauchen API 24). Abakus innerhalb der sicheren Zone (Radius 33 um die Mitte des 108er-Rasters) halten.
 - `app/src/test/kotlin/…/MetricsTest.kt` – Unit-Tests der Umrechnungen
 - `docs/datenschutzerklaerung.md` – Datenschutzerklärung (für den Play Store); bei Änderungen an Berechtigungen, Netzwerkzugriff, gespeicherten Daten oder `allowBackup` mitpflegen
 - `app/lint.xml` – Lint-Konfiguration; `output/` – Screenshots; `DSAMetrik_Icon.png` – Store-Icon
