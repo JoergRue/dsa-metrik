@@ -16,6 +16,7 @@ Kleine Android-App (ursprünglich 2012) für das Pen-&-Paper-Rollenspiel „Das 
   - `Lengths`, `Areas`, `Volumes`, `Weights`, `Times`, `Moneys` – Einheitentabellen je Metrik (Kategorie → Liste von Einheiten mit Faktor zur Basiseinheit)
 - `app/src/main/res/` – Layouts (`layout`, `-land`, `-xlarge`, `-xlarge-land`), Icons (`drawable-*`), Strings und Kategorie-Arrays in `values/strings.xml`
 - `app/src/test/kotlin/…/MetricsTest.kt` – Unit-Tests der Umrechnungen
+- `docs/datenschutzerklaerung.md` – Datenschutzerklärung (für den Play Store); bei Änderungen an Berechtigungen, Netzwerkzugriff, gespeicherten Daten oder `allowBackup` mitpflegen
 - `app/lint.xml` – Lint-Konfiguration; `output/` – Screenshots; `DSAMetrik_Icon.png` – Store-Icon
 
 ## Build & Test
