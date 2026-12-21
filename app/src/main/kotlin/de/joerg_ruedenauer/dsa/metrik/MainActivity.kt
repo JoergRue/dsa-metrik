@@ -2,6 +2,9 @@ package de.joerg_ruedenauer.dsa.metrik
 
 import android.app.Activity
 import android.app.Dialog
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.text.Editable
@@ -18,6 +21,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 import de.joerg_ruedenauer.dsasuite.metrik.R
 import java.text.NumberFormat
 
@@ -26,6 +30,7 @@ class MainActivity : Activity() {
     private companion object {
         const val LAST_VIEW = "LastView"
         const val ABOUT = 1
+        const val PRIVACY = 2
 
         const val LENGTH_VIEW = 0
         const val WEIGHT_VIEW = 1
@@ -110,16 +115,29 @@ class MainActivity : Activity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu.add(Menu.NONE, ABOUT, Menu.NONE, R.string.About)
+        menu.add(Menu.NONE, ABOUT, 1, R.string.About)
+        menu.add(Menu.NONE, PRIVACY, 2, R.string.privacy)
         return super.onCreateOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == ABOUT) {
-            showAboutDialog()
-            return true
+        when (item.itemId) {
+            ABOUT -> showAboutDialog()
+            PRIVACY -> openPrivacyPolicy()
+            else -> return super.onOptionsItemSelected(item)
         }
-        return super.onOptionsItemSelected(item)
+        return true
+    }
+
+    /** Öffnet die Datenschutzerklärung im Browser. */
+    private fun openPrivacyPolicy() {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.privacy_url)))
+            .addCategory(Intent.CATEGORY_BROWSABLE)
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.no_browser, Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun showAboutDialog() {
